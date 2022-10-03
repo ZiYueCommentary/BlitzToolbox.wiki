@@ -1,4 +1,4 @@
-*OpenCC (Blitz3D)* is a tool can **convert string between Traditional and Simplified Chinese**, original OpenCC can find in [here](https://github.com/BYVoid/OpenCC).
+*OpenCC (Blitz3D)* is a library for **convert string between Traditional and Simplified Chinese**, original OpenCC can find in [here](https://github.com/BYVoid/OpenCC).
 
 # Functions List
 
