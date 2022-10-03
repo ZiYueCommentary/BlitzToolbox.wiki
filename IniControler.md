@@ -51,7 +51,7 @@ IniControler will skip all lines that begin with `;`, any comments that didn't b
 # Functions List
 
 |Function|Description|
-|:--|:--|
+|---|---|
 |IniClearBuffer(path$)|Clear a buffer.|
 |IniClearAllBuffer()|Clear all buffers.|
 |IniSetBufferValue(path$, section$, key$, value$)|Set a value in buffer.|
