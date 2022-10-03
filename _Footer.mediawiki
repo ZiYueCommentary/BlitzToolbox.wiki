@@ -1,0 +1,17 @@
+<table width="100%">
+<tr>
+  <th colspan="3">BlitzToolbox</th>
+</tr>
+<tr>
+  <td>High Priority</td>
+  <td>[[IniControler]]</td>
+</tr>
+<tr>
+  <td>Middle Priority</td>
+  <td>[[BlitzFormat]] • [[BlitzEncode]]</td>
+</tr>
+<tr>
+  <td>Low Priority</td>
+  <td>[[NetworkConnector]] • [[OpenCC]]</td>
+</tr>
+</table>
