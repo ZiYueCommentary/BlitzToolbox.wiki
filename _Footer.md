@@ -1,5 +1,5 @@
 **High Priority:** [[IniControler]]
 <br>
-**Middle Priority:** [[BlitzFormat]] • [[BlitzEncode]]
+**Middle Priority:** [[Blib]] • [[BlitzEncode]]
 <br>
-**Low Priority:** [[NetworkConnector]] • [[OpenCC]]
+**Low Priority:** [[NetworkConnector]] • [[OpenCC]] • [[BlitzFormat]]
