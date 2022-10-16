@@ -18,3 +18,9 @@ BlitzFormat's core is `std::vformat`, which is core of `std::format` too.
 |Format8$(fmt$, arg1$, arg2$, arg3$, arg4$, arg5$, arg6$, arg7$, arg8$)|Format string with 8 arguments.|
 |Format9$(fmt$, arg1$, arg2$, arg3$, arg4$, arg5$, arg6$, arg7$, arg8$, arg9$)|Format string with 9 arguments.|
 |Format10$(fmt$, arg1$, arg2$, arg3$, arg4$, arg5$, arg6$, arg7$, arg8$, arg9$, arg10$)|Format string with 10 arguments.|
+
+# Changelogs
+
+|Version|Changes|
+|---|---|
+|v1.1|Use `std::format` to instead `SFormat`, now BlitzFormat is real formatter.|
