@@ -2,13 +2,13 @@ IniControler is a library for read/write .ini files.
 
 # Buffers
 
-*IniControler* has a buffer for read ini value quickly, called **IniBuffer**.
+*IniControler* has a buffer for reading ini value quickly, called **IniBuffer**.
 
-IniBuffer suggest use for some work that need read a big ini file for a lot of times, such as localized file.
+IniBuffer suggests use for some work that needs to read a big ini file a lot of times, such as the localized file.
 
 IniBuffer is a *static std::map*, which it defined with `std::map<std::string, std::map<std::string, std::map<std::string, std::string>>>`
 
-IniBuffer's construct like:
+IniBuffer's construct like this:
 
 - *IniBuffer*
   - File1 *(file buffer)*
@@ -21,11 +21,11 @@ IniBuffer's construct like:
       - Key1
         - Value
 
-IniBuffer also allows import & export buffers, and modify manually.
+IniBuffer also allows import & export buffers, and modification manually.
 
-IniBuffer won't write buffer automaticly, you need invoke `IniWriteBuffer` function to write a ini file into buffer.
+IniBuffer won't write buffer automatically, you need to invoke the `IniWriteBuffer` function to write an ini file into the buffer.
 
-**Note:** IniBuffer's file path is store with a string instead of path, it means `Data/options.ini` and `Data\options.ini` will store in different file buffers.
+**Note:** IniBuffer's file path is stored with a string instead of the path, which means `Data/options.ini` and `Data\options.ini` will store in different file buffers.
 
 # Write ini
 
@@ -33,23 +33,23 @@ IniControler use Windows API's `WritePrivateProfileStringA` function to write in
 
 # Read ini
 
-IniControler use custom read-file function so that values can saved in buffers, please see source codes.
+IniControler uses a custom read-file function so that values can be saved in buffers, please see source codes.
 
 Also, `foo = bar` will equals `foo=bar`.
 
 # Comments
 
-IniControler will skip all lines that begin with `;`, any comments that didn't begin from head-of-line will not be comment.
+IniControler will skip all lines that begin with `;`, any comments that didn't begin from head-of-line will not be commented.
 
 # Export ini files
 
-IniControler allows you export ini files to other file types.
+IniControler allows you to export ini files to other file types.
 
 Now IniControler can export ini to `.json`, `.html`, and `.xml`.
 
 IniControler will replace some characters with *predefined entities*.
 
-Note that sequence of values maybe different with ini files, because `std::map` don't follow ini file's sequence.
+Note that the sequence of values may be different with ini files because `std::map` don't follow ini file's sequence.
 
 ## Export to Json
 
@@ -61,19 +61,19 @@ Note that sequence of values maybe different with ini files, because `std::map` 
 |---|---|
 |path$|The path of ini file.|
 |json$|The path of exported json.|
-|isMin%|If equals `True`, then ignore all un-necessary spaces and newlines when exporting.|
-|stringOnly%|If equals `False`, then infer the type of value. For example, `123.456` will infered and save with float, `123456` will infered and save with integer, other will infered and save with string. If equals `True`, then save all values with string.|
+|isMin%|If equals `True`, then ignore all unnecessary spaces and newlines when exporting.|
+|stringOnly%|If equals `False`, then infer the type of value. For example, `123.456` will be inferred and saved with float, `123456` will be inferred and saved with integer, and others will be inferred and saved with string. If equals `True`, then save all values with string.|
 |allowBuffer%|If equals `True`, then get ini values from buffer first.|
 
 ### Construct
 
-Construct of json will be like...
+The construct of json will be like this...
 
 ```json
 {
     "This is a section": {
         "This is a key": "This is a value",
-        "This is a key with a integer value": 123456
+        "This is a key with an integer value": 123456
     },
     "This is another section": {
         "This is a key with a float value": 123.456
@@ -93,7 +93,7 @@ There are two styles of html: first is **table-style**, second is **list-style**
 |---|---|
 |path$|The path of ini file.|
 |html$|The path of exported html.|
-|isMin%|If equals `True`, then ignore all un-necessary spaces and newlines when exporting.|
+|isMin%|If equals `True`, then ignore all unnecessary spaces and newlines when exporting.|
 |isList%|If equals `True`, then export with **list-style**.|
 |allowBuffer%|If equals `True`, then get ini values from buffer first.|
 
@@ -115,12 +115,12 @@ There are two styles of html: first is **table-style**, second is **list-style**
 |---|---|
 |path$|The path of ini file.|
 |xml$|The path of exported xml.|
-|isMin%|If equals `True`, then ignore all un-necessary spaces and newlines when exporting.|
+|isMin%|If equals `True`, then ignore all unnecessary spaces and newlines when exporting.|
 |allowBuffer%|If equals `True`, then get ini values from buffer first.|
 
 ### Construct
 
-Construct of json will be like...
+The construct of json will be like this...
 
 ```xml
 <?xml version="1.0"?>
@@ -155,20 +155,20 @@ Construct of json will be like...
 |IniGetAllBuffer%()|Get *IniBuffer*.|
 |IniSetBuffer(path$, buffer%)|Set a file buffer.|
 |IniSetAllBuffer(buffer%)|Set IniBuffer.|
-|IniBufferSectionExist%(path$, section$)|Check is that section exist in buffer.|
-|IniBufferKeyExist%(path$, section$, key$)|Check is that key exist in buffer.|
-|IniWriteBuffer(path$, clearPrevious% = 1)|Write a ini into IniBuffer. If `clearPrevious%` equals `True`, then clear the buffer before write.|
-|IniGetString$(path$, section$, key$, defaultValue$ = "", allowBuffer% = 1)|Get string from ini file. If `allowBuffer%` equals `True`, then get value from buffer first.|
-|IniGetInt%(path$, section$, key$, defaultValue% = 0, allowBuffer% = 1)|Get integer from ini file. If `allowBuffer%` equals `True`, then get value from buffer first.|
-|IniGetFloat#(path$, section$, key$, defaultValue# = 0.0, allowBuffer% = 1)|Get float from ini file. If `allowBuffer%` equals `True`, then get value from buffer first.|
+|IniBufferSectionExist%(path$, section$)|Check if that section exists in the buffer.|
+|IniBufferKeyExist%(path$, section$, key$)|Check if the key exists in the buffer.|
+|IniWriteBuffer(path$, clearPrevious% = 1)|Write a ini into IniBuffer. If `clearPrevious%` equals `True`, then clear the buffer before writing.|
+|IniGetString$(path$, section$, key$, defaultValue$ = "", allowBuffer% = 1)|Get string from ini file. If `allowBuffer%` equals `True`, then get the value from the buffer first.|
+|IniGetInt%(path$, section$, key$, defaultValue% = 0, allowBuffer% = 1)|Get integer from ini file. If `allowBuffer%` equals `True`, then get the value from the buffer first.|
+|IniGetFloat#(path$, section$, key$, defaultValue# = 0.0, allowBuffer% = 1)|Get float from ini file. If `allowBuffer%` equals `True`, then get the value from the buffer first.|
 |IniGetBufferString$(path$, section$, key$, defaultValue$ = "")|Get string from buffer.|
 |IniGetBufferInt%(path$, section$, key$, defaultValue%)|Get integer from buffer.|
 |IniGetBufferFloat#(path$, section$, key$, defaultValue# = 0.0)|Get float from buffer.|
-|IniWriteString(path$, section$, key$, value$, updateBuffer% = 1)|Write a string into ini file. If `updateBuffer%` equals `True`, then update buffer at same time.|
-|IniWriteInt(path$, section$, key$, value%, updateBuffer% = 1)|Write a integer into ini file. If `updateBuffer%` equals `True`, then update buffer at same time.|
-|IniWriteFloat(path$, section$, key$, value#, updateBuffer% = 1)|Write a float into ini file. If `updateBuffer%` equals `True`, then update buffer at same time.|
-|IniSectionExist%(path$, section$, allowBuffer% = 1)|Check is that section exist in ini file. If `allowBuffer%` equals `True`, then check is that exist in buffer first.|
-|IniKeyExist%(path$, section$, key$, allowBuffer% = 1)|Check is that key exist in ini file. If `allowBuffer%` equals `True`, then check is that exist in buffer first.|
+|IniWriteString(path$, section$, key$, value$, updateBuffer% = 1)|Write a string into ini file. If `updateBuffer%` equals `True`, then update the buffer at the same time.|
+|IniWriteInt(path$, section$, key$, value%, updateBuffer% = 1)|Write a integer into ini file. If `updateBuffer%` equals `True`, then update the buffer at the same time.|
+|IniWriteFloat(path$, section$, key$, value#, updateBuffer% = 1)|Write a float into ini file. If `updateBuffer%` equals `True`, then update the buffer at the same time.|
+|IniSectionExist%(path$, section$, allowBuffer% = 1)|Check is that section exist in ini file. If `allowBuffer%` equals `True`, then check if that exists in the buffer first.|
+|IniKeyExist%(path$, section$, key$, allowBuffer% = 1)|Check is that key exist in ini file. If `allowBuffer%` equals `True`, then check if that exists in the buffer first.|
 |IniExportJson(path$, json$, isMin% = 0, stringOnly% = 0, allowBuffer% = 1)|See [Export to Json](#export-to-json).|
 |IniBufferExportJson(path$, json$, isMin% = 0, stringOnly% = 0)|Export a buffer's values, see [Export to Json](#export-to-json).|
 |IniExportHtml(path$, html$, isMin% = 0, isList% = 0, allowBuffer% = 1)|See [Export to Html](#export-to-html).|
@@ -182,5 +182,5 @@ Construct of json will be like...
 |---|---|
 |v1.04|Added export ini file feature.|
 |v1.03|Optimization for *IniBuffer*.|
-|v1.02|Added functions for check is section/key exist in ini file.|
+|v1.02|Added functions for checking if section/key exists in the ini file.|
 |v1.01|Added `clearPrevious%` parameter for `IniWriteBuffer` function, if equals `True`, then clear buffer before writing.|
