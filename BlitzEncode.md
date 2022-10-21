@@ -1,12 +1,12 @@
-BlitzEncode is a library for convert encoding.
+BlitzEncode is a library for converting encoding.
 
 [Blitz3D TSS](https://github.com/ZiYueCommentary/Blitz3D) is UTF-8 support, but this also made "[mojibake](https://en.wikipedia.org/wiki/Mojibake)" when interacting with Windows system.
 
-This library can convert encoding, made engine can interacting with system.
+This library can convert encoding, making the engine can interact with the system.
 
 Although code page `0` is mean **ACP** too, but we still suggest you use `GetCodePage()` function.
 
-**Note:** For [Blitz3D TSS (ZiYueCommentary)](https://github.com/ZiYueCommentary/Blitz3D), this library can remove. For interacting with system, text only need convert between UTF-8 and ANSI. **Blitz3D TSS (ZiYueCommentary)** already had `ConvertToUTF8` and `ConvertToANSI` function.
+**Note:** For [Blitz3D TSS (ZiYueCommentary)](https://github.com/ZiYueCommentary/Blitz3D), this library can remove. For interacting with the system, text only need convert between UTF-8 and ANSI. **Blitz3D TSS (ZiYueCommentary)** already had `ConvertToUTF8` and `ConvertToANSI` function.
 
 # Header file
 
