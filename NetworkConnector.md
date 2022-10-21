@@ -1,14 +1,14 @@
-NetworkConnector is a early library for download files and get [domain TXT records](https://support.google.com/a/answer/2716800).
+NetworkConnector is an early library for downloading files and getting [domain TXT records](https://support.google.com/a/answer/2716800).
 
 # Download files
 
-NetworkConnector download files with very rude way: if server returns a 404 not found page, then NetworkConnector will download the 404 page.
+NetworkConnector downloads files very rudely: if the server returns a 404 not found page, then NetworkConnector will download the 404 page.
 
 # Get TXT records
 
-NetworkConnector use `nslookup` to get record, and try get record from output of the console.
+NetworkConnector uses `nslookup` to get the record and try to get records from the outputs of the console.
 
-So the records that gets is immeasurable, wait for a better solution.
+So the records that get are immeasurable, wait for a better solution.
 
 # Parse TXT records
 
