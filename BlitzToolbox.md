@@ -1,3 +1,3 @@
-Library *BlitzToolbox* is a placeholder, original plan for contains all libraries of BlitzToolbox.
+Library *BlitzToolbox* is a placeholder, the original plan for contains all libraries of BlitzToolbox.
 
-This placeholder now designed be custom library for Blitz3D developers.
+This placeholder is now designed to be a custom library for Blitz3D developers.
