@@ -8,7 +8,7 @@ IniBuffer suggests use for some work that needs to read a big ini file a lot of 
 
 IniBuffer is a *static std::map*, which it defined with `std::map<std::string, std::map<std::string, std::map<std::string, std::string>>>`
 
-IniBuffer's construct like this:
+IniBuffer's construct is like this:
 
 - *IniBuffer*
   - File1 *(file buffer)*
@@ -49,7 +49,7 @@ Now IniControler can export ini to `.json`, `.html`, and `.xml`.
 
 IniControler will replace some characters with *predefined entities*.
 
-Note that the sequence of values may be different with ini files because `std::map` don't follow ini file's sequence.
+Note that the sequence of values may be different with ini files because `std::map` don't follow the ini file's sequence.
 
 ## Export to Json
 
@@ -59,7 +59,7 @@ Note that the sequence of values may be different with ini files because `std::m
 
 |Parameter|Description|
 |---|---|
-|path$|The path of ini file.|
+|path$|The path of the ini file.|
 |json$|The path of exported json.|
 |isMin%|If equals `True`, then ignore all unnecessary spaces and newlines when exporting.|
 |stringOnly%|If equals `False`, then infer the type of value. For example, `123.456` will be inferred and saved with float, `123456` will be inferred and saved with integer, and others will be inferred and saved with string. If equals `True`, then save all values with string.|
@@ -91,7 +91,7 @@ There are two styles of html: first is **table-style**, second is **list-style**
 
 |Parameter|Description|
 |---|---|
-|path$|The path of ini file.|
+|path$|The path of the ini file.|
 |html$|The path of exported html.|
 |isMin%|If equals `True`, then ignore all unnecessary spaces and newlines when exporting.|
 |isList%|If equals `True`, then export with **list-style**.|
@@ -124,24 +124,26 @@ The construct of json will be like this...
 
 ```xml
 <?xml version="1.0"?>
-<section>
-    <name>This is a section</name>
-    <key>
-        <name>This is a key</name>
-        <value>This is a value</value>
-    </key>
-    <key>
-        <name>foo</name>
-        <value>bar</value>
-    </key>
-</section>
-<section>
-    <name>This is another section</name>
-    <key>
-        <name>This is another key</name>
-        <value>I&apos;m different...</value>
-    </key>
-</section>
+<file name="Name of ini file">
+    <section>
+        <name>This is a section</name>
+        <key>
+            <name>This is a key</name>
+            <value>This is a value</value>
+        </key>
+        <key>
+            <name>foo</name>
+            <value>bar</value>
+        </key>
+    </section>
+    <section>
+        <name>This is another section</name>
+        <key>
+            <name>This is another key</name>
+            <value>I&apos;m different...</value>
+        </key>
+    </section>
+</file>
 ```
 
 # Functions List
@@ -175,11 +177,20 @@ The construct of json will be like this...
 |IniBufferExportHtml(path$, html$, isMin% = 0, isList% = 0)|Export a buffer's values, see [Export to Html](#export-to-html).|
 |IniExportXml(path$, xml$, isMin% = 0, allowBuffer% = 1)|See [Export to Xml](#export-to-xml).|
 |IniBufferExportXml(path$, xml$, isMin% = 0)|Export a buffer's values, see [Export to Xml](#export-to-xml).|
+|IniCreateSection(path$, section$)|Create a section in the ini file.|
+|IniRemoveSection(path$, section$, updateBuffer%)|Remove a section in the ini file.|
+|IniRemoveBufferSection(path$, section$)|Remove a section from the buffer.|
+|IniRemoveKey(path$, section$, key$, updateBuffer%)|Remove a key from the buffer.|
+|IniRemoveBufferKey(path$, section$, key$)|Remove a key from the buffer.|
+|IniSetExportBufferValue(buffer%, section$, key$, value$)|Set a value of the exported buffer.|
+|IniExportIni(path$, ini$, isMin%, allowBuffer%)|Export an ini to another ini file.|
+|IniBufferExportIni(path$, ini$, isMin%)|Export a buffer to an ini file.|
 
 # Changelogs
 
 |Version|Changes|
 |---|---|
+|v1.05|Added functions for removing sections and keys, and functions for exporting ini files.|
 |v1.04|Added export ini file feature.|
 |v1.03|Optimization for *IniBuffer*.|
 |v1.02|Added functions for checking if section/key exists in the ini file.|
