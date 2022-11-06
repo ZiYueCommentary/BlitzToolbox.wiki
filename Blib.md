@@ -1,0 +1,5 @@
+**Blib** is a library for compressing/uncompressing files.
+
+Blib's usage is the same as [Zip Utils](https://www.codeproject.com/Articles/7530/Zip-Utils-Clean-Elegant-Simple-Cplusplus-Win), you can check the **zip utils** tutorial to learn how to use Blib.
+
+![](https://img.shields.io/badge/This%20page%20is-Wait%20for%20finish-orange?style=for-the-badge&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAABRUExURUdwTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+6AOlFVoFcANHR0fLXyubm5nRxcL6so3ogKejDYNuMlCYUE9M9TV5eXjY2NpsrN3eIC8wAAAAKdFJOUwBhfdU6shLvMvLfnZVbAAABOUlEQVRYw+3Y3XKDIBAFYKLhT40RTdXk/R+0sCECvWiGXTqddjiXXnyzB2UcYKzmh6KaVnaSN4LGCN756IY0TtuFcPxQSnZxOM1ZH9uwLSA1FGcZINvq1kmQHSthR/riDINr12Kd/SNAbiSJdcYxktwTnGPGMZIwE3lnmmLpkb9Gr3mmRFqz39qxPokEn6TKdy63MZGW7D3inb5PJHBagXESaXcPpcI5kWRoziGRHS8VcEAq4lipkNNffs056+pUpzp/2NGlnHN1/q3zzf8iy2G8kCMKOezkzhdXG6IDzUwKoRxoNicQygnNrjQnNHthSCc08xDSgWYxhHWg2d0cEtqBZrt5SrNZsc6zmbGZvYJ0fDOz348zuEQ5zG38SLHnFIVymE5vBE7oywVeRIkuKWgKSFxLulLzJp/tEkQNEvblvwAAAABJRU5ErkJggg==)
