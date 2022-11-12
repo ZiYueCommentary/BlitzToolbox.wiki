@@ -6,7 +6,7 @@ IniControler is a library for read/write .ini files.
 
 IniBuffer suggests use for some work that needs to read a big ini file a lot of times, such as the localized file.
 
-IniBuffer is a *static std::map*, which it defined with `std::map<std::string, std::map<std::string, std::map<std::string, std::string>>>`
+IniBuffer's definition depends on the editions of IniControler, see [Unordered Map Edition](#Unordered-Map-Edition).
 
 IniBuffer's construct is like this:
 
@@ -27,15 +27,39 @@ IniBuffer won't write buffer automatically, you need to invoke the `IniWriteBuff
 
 **Note:** IniBuffer's file path is stored with a string instead of the path, which means `Data/options.ini` and `Data\options.ini` will store in different file buffers.
 
+# Unordered Map Edition
+
+IniControler has two editions: the normal edition and the *Unordered Map Edition*.
+
+Just like its name, *unordered map* means IniBuffer defines with `std::unordered_map` instead of `std::map`.
+
+`std::unordered_map` is slightly different from `std::map`, developers can choose different editions for their demand for the IniBuffer.
+
+In the normal edition, IniBuffer is a *static std::map*, which it defined with `std::map<std::string, std::map<std::string, std::map<std::string, std::string>>>`.
+
+*Unordered Map Edition*'s file description will append "Unordered Map Edition" to notice developers.
+
+<details>
+<summary>Difference between <code>std::unordered_map</code> and <code>std::map</code></summary>
+<br/>
+
+|Difference|std::map|std::unordered_map|
+|:-:|---|---|
+|Internal Implementation|Red-Black Tree|Hash Table|
+|Time Complexity|`O(logn)`|`O(1)` in the best case|
+|Summary|High performance, high space occupancy.|Very High performance, hash tables are more time-consuming to build.|
+
+</details>
+
 # Write ini
 
-IniControler use Windows API's `WritePrivateProfileStringA` function to write ini files.
+IniControler uses Windows API's `WritePrivateProfileStringA` function to write ini files.
 
 # Read ini
 
 IniControler uses a custom read-file function so that values can be saved in buffers, please see source codes.
 
-Also, `foo = bar` will equals `foo=bar`.
+Also, `foo = bar` will equal `foo=bar`.
 
 # Comments
 
@@ -45,11 +69,11 @@ IniControler will skip all lines that begin with `;`, any comments that didn't b
 
 IniControler allows you to export ini files to other file types.
 
-Now IniControler can export ini to `.json`, `.html`, and `.xml`.
+Now IniControler can export ini to `.json`, `.html`, `.xml`, and `.ini`.
 
 IniControler will replace some characters with *predefined entities*.
 
-Note that the sequence of values may be different with ini files because `std::map` don't follow the ini file's sequence.
+Note that the sequence of values may be different with ini files because `std::map` and `std::unordered_map` don't follow the ini file's sequence.
 
 ## Export to Json
 
@@ -85,7 +109,7 @@ The construct of json will be like this...
 
 `IniExportHtml` and `IniBufferExportHtml` functions can export ini to html.
 
-There are two styles of html: first is **table-style**, second is **list-style**.
+There are two styles of html: the first is **table-style**and the second is **list-style**.
 
 ### Parameters
 
@@ -190,6 +214,7 @@ The construct of json will be like this...
 
 |Version|Changes|
 |---|---|
+|v1.06|Added *Unordered Map Edition*.
 |v1.05|Added functions for removing sections and keys, and functions for exporting ini files.|
 |v1.04|Added export ini file feature.|
 |v1.03|Optimization for *IniBuffer*.|
