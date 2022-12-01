@@ -23,4 +23,5 @@ BlitzFormat's core is `std::vformat`, which is core of `std::format` too.
 
 |Version|Changes|
 |---|---|
+|v1.11|Tiny optimizations.|
 |v1.1|Use `std::format` to instead `SFormat`, now BlitzFormat is real formatter.|
