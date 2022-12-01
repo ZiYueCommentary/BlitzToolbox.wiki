@@ -6,13 +6,11 @@ NetworkConnector downloads files very rudely: if the server returns a 404 not fo
 
 # Get TXT records
 
-NetworkConnector uses `nslookup` to get the record and try to get records from the outputs of the console.
-
-So the records that get are immeasurable, wait for a better solution.
+From v1.02 on, NetworkConnector uses `DnsQuery` in `WinDNS.h` to get TXT records.
 
 # Parse TXT records
 
-NetworkConnector parse records with own formats: `key1=value1; key2=value2; key3=value3`.
+NetworkConnector parses records with its own formats: `key1=value1; key2=value2; key3=value3`.
 
 # Functions List
 
@@ -26,4 +24,5 @@ NetworkConnector parse records with own formats: `key1=value1; key2=value2; key3
 
 |Version|Changes|
 |---|---|
+|v1.02|Use `DnsQuery` for the `GetDomainTXT` function, instead of `nslookup` of the console.|
 |v1.01|Tiny optimizations.|
