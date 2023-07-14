@@ -4,7 +4,7 @@ IniControler is a library for read/write .ini files.
 
 *IniControler* has a buffer for reading ini value quickly, called **IniBuffer**.
 
-IniBuffer suggests use for some work that needs to read a big ini file a lot of times, such as the localized file.
+IniBuffer suggests using it for some work that needs to read a big ini file a lot of times, such as the localized file.
 
 IniBuffer's definition depends on the editions of IniControler, see [Unordered Map Edition](#Unordered-Map-Edition).
 
@@ -25,7 +25,7 @@ IniBuffer also allows import & export buffers, and modification manually.
 
 IniBuffer won't write buffer automatically, you need to invoke the `IniWriteBuffer` function to write an ini file into the buffer.
 
-**Note:** IniBuffer's file path is stored with a string instead of the path, which means `Data/options.ini` and `Data\options.ini` will store in different file buffers.
+**Note:** From v1.07 on, the buffer will normalize the path before writing the data. Means `Data/Local.ini` and `daTa\loCal.ini` will be normalized to `Data\local.ini`.
 
 # Unordered Map Edition
 
@@ -37,19 +37,9 @@ Just like its name, *unordered map* means IniBuffer defines with `std::unordered
 
 In the normal edition, IniBuffer is a *static std::map*, which it defined with `std::map<std::string, std::map<std::string, std::map<std::string, std::string>>>`.
 
+`std::unordered_map` will cost more time to write the buffer, and takes less time to read the buffer.
+
 *Unordered Map Edition*'s file description will append "Unordered Map Edition" to notice developers.
-
-<details>
-<summary>Difference between <code>std::unordered_map</code> and <code>std::map</code></summary>
-<br/>
-
-|Difference|std::map|std::unordered_map|
-|:-:|---|---|
-|Internal Implementation|Red-Black Tree|Hash Table|
-|Time Complexity|`O(logn)`|`O(1)` in the best case|
-|Summary|High performance, high space occupancy.|Very High performance, hash tables are more time-consuming to build.|
-
-</details>
 
 # Write ini
 
@@ -137,14 +127,14 @@ There are two styles of html: the first is **table-style**and the second is **li
 
 |Parameter|Description|
 |---|---|
-|path$|The path of ini file.|
+|path$|The path of the ini file.|
 |xml$|The path of exported xml.|
-|isMin%|If equals `True`, then ignore all unnecessary spaces and newlines when exporting.|
-|allowBuffer%|If equals `True`, then get ini values from buffer first.|
+|isMin%|If equals `True`, ignore unnecessary spaces and newlines when exporting.|
+|allowBuffer%|If equals `True`, get ini values from buffer first.|
 
 ### Construct
 
-The construct of json will be like this...
+The construct of xml will be like this...
 
 ```xml
 <?xml version="1.0"?>
@@ -184,9 +174,9 @@ The construct of json will be like this...
 |IniBufferSectionExist%(path$, section$)|Check if that section exists in the buffer.|
 |IniBufferKeyExist%(path$, section$, key$)|Check if the key exists in the buffer.|
 |IniWriteBuffer(path$, clearPrevious% = 1)|Write a ini into IniBuffer. If `clearPrevious%` equals `True`, then clear the buffer before writing.|
-|IniGetString$(path$, section$, key$, defaultValue$ = "", allowBuffer% = 1)|Get string from ini file. If `allowBuffer%` equals `True`, then get the value from the buffer first.|
-|IniGetInt%(path$, section$, key$, defaultValue% = 0, allowBuffer% = 1)|Get integer from ini file. If `allowBuffer%` equals `True`, then get the value from the buffer first.|
-|IniGetFloat#(path$, section$, key$, defaultValue# = 0.0, allowBuffer% = 1)|Get float from ini file. If `allowBuffer%` equals `True`, then get the value from the buffer first.|
+|IniGetString$(path$, section$, key$, defaultValue$ = "", allowBuffer% = 1)|Get string from ini file. If `allowBuffer%` equals `True`, get the value from the buffer first.|
+|IniGetInt%(path$, section$, key$, defaultValue% = 0, allowBuffer% = 1)|Get integer from ini file. If `allowBuffer%` equals `True`, get the value from the buffer first.|
+|IniGetFloat#(path$, section$, key$, defaultValue# = 0.0, allowBuffer% = 1)|Get float from ini file. If `allowBuffer%` equals `True`, get the value from the buffer first.|
 |IniGetBufferString$(path$, section$, key$, defaultValue$ = "")|Get string from buffer.|
 |IniGetBufferInt%(path$, section$, key$, defaultValue%)|Get integer from buffer.|
 |IniGetBufferFloat#(path$, section$, key$, defaultValue# = 0.0)|Get float from buffer.|
@@ -214,7 +204,8 @@ The construct of json will be like this...
 
 |Version|Changes|
 |---|---|
-|v1.06|Added *Unordered Map Edition*.
+|v1.07|Optimized the buffer. Now the buffer will normalize the path before writing.|
+|v1.06|Added *Unordered Map Edition*.|
 |v1.05|Added functions for removing sections and keys, and functions for exporting ini files.|
 |v1.04|Added export ini file feature.|
 |v1.03|Optimization for *IniBuffer*.|
