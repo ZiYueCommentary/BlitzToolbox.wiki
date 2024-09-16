@@ -1,8 +1,9 @@
+> [!WARNING]
+> Currently known that formatting strings with the complex format will cause *C++ Runtime Error*, reason is still unknown.
+
 BlitzFormat is a library for format strings, absolutely the same as `std::format` in C++.
 
 BlitzFormat's core is `std::vformat`, which is core of `std::format` too.
-
-**Note:** Current known that formatting strings with the complex format will cause *C++ Runtime Error*, reason still unknown.
 
 # Functions List
 
@@ -24,4 +25,4 @@ BlitzFormat's core is `std::vformat`, which is core of `std::format` too.
 |Version|Changes|
 |---|---|
 |v1.11|Tiny optimizations.|
-|v1.1|Use `std::format` to instead `SFormat`, now BlitzFormat is real formatter.|
+|v1.1|Use `std::format` to instead `SFormat`, now BlitzFormat is a real formatter.|
