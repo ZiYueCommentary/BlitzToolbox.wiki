@@ -4,7 +4,7 @@ RapidBson is a library that introduced [RapidJSON](http://rapidjson.org/) to Bli
 
 RapidBson allows comments, you can use `//` or `/* */` to leave comments.
 
-# Classes
+# Glossary
 
 ## Object
 
@@ -14,26 +14,26 @@ The parameter `object%` allows developers to pass the document or value.
 
 ## Document
 
-**Document** is a json document instance.
+**Document** is a JSON document instance.
 
 ## Value
 
-**Value** is a json value. It can be a string, number, array, json object, or null.
+**Value** is a JSON value. It can be a string, number, array, JSON object, or null.
 
 # Functions List
 
 |Function|Description|
 |---|---|
-|JsonParseFromString%(json$)|Get a [Document](#document) instance by parsing string.|
-|JsonParseFromFile%(json$)|Get a [Document](#document) instance by parsing string.|
+|JsonParseFromString%(json$)|Get a [Document](#document) instance by parsing a string.|
+|JsonParseFromFile%(json$)|Get a [Document](#document) instance by parsing a file.|
 |JsonGetValue%(object%, name$)|Get a [Value](#value) instance by an [Object](#object).|
-|JsonIsString%(value%)|Check the value whether is a string.|
-|JsonIsInt%(value%)|Check the value whether is an integer.|
-|JsonIsFloat%(value%)|Check the value whether is a float.|
-|JsonIsBoolean%(value%)|Check the value whether is a boolean.|
-|JsonIsArray%(value%)|Check the value whether is an array.|
-|JsonIsObject%(value%)|Check the value whether is a json object.|
-|JsonIsNull%(object%)|Check the [Object](#object) whether is null.|
+|JsonIsString%(value%)|Check the value is a string.|
+|JsonIsInt%(value%)|Check the value is an integer.|
+|JsonIsFloat%(value%)|Check the value is a float.|
+|JsonIsBoolean%(value%)|Check the value is a boolean.|
+|JsonIsArray%(value%)|Check the value is an array.|
+|JsonIsObject%(value%)|Check the value is a JSON object.|
+|JsonIsNull%(object%)|Check the [Object](#object) is null.|
 |JsonGetString$(value%)|Returns the value as a string, or returns `0` if the value is not a string.|
 |JsonGetInt%(value%)|Returns the value as an integer, or returns `0` if the value is not an integer.|
 |JsonGetFloat#(value%)|Returns the value as a float, or returns `0` if the value is not a float.|
