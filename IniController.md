@@ -8,7 +8,7 @@ IniController is a library for reading and writing `.ini` files.
 
 IniBuffer is suggested using for some demands that need to read a big INI file frequently, such as the localized file.
 
-IniBuffer's definition depends on the editions of IniController, see [Unordered Map Edition](#Unordered-Map-Edition).
+**IniBuffer isn't an automatic system.** You need to invoke the `IniWriteBuffer` function to write a buffer for the INI file.
 
 IniBuffer's construct is like this:
 
@@ -25,23 +25,13 @@ IniBuffer's construct is like this:
 
 IniBuffer also allows import and export buffers, and modifies manually.
 
-**IniBuffer isn't an automatic system.** You need to invoke the `IniWriteBuffer` function to write a buffer for the INI file.
+Normally, IniController finds a buffer by the file to which the path is pointed. This process may take a lot of time and may cause a lack of performance in the code. For the best performance, you can choose [Strict File Path Edition](#strict-file-path-edition).
 
-**Note:** From v1.07 on, the buffer will normalize the path before writing the data. Means `Data/Local.INI` and `daTa\loCal.INI` will be normalized to `Data\local.INI`.
+## Strict File Path Edition
 
-## Unordered Map Edition
+**Strict File Path Edition** finds the buffer by the file path itself, instead of finding the buffer by the file which path pointed. If the literal file paths are different but point to the same file, they will not be considered the same. Note that file paths are case-sensitive.
 
-IniController has two editions: the normal edition and the *Unordered Map Edition*.
-
-Just like its name, *unordered map* means IniBuffer defines with `std::unordered_map` instead of `std::map`.
-
-`std::unordered_map` is slightly different from `std::map`, developers can choose different editions for their demand for the IniBuffer.
-
-In the normal edition, IniBuffer is a *static std::map*, which it is defined with `std::map<std::string, std::map<std::string, std::map<std::string, std::string>>>`.
-
-`std::unordered_map` will cost more time to write the buffer, and takes less time to read the buffer.
-
-*Unordered Map Edition*'s file description will append "Unordered Map Edition" to notice developers.
+For example, in this edition, `Data/Local.ini`, `Data\Local.ini`, and `data/local.ini` have independent buffers.
 
 # Writing INI
 
@@ -209,6 +199,7 @@ The construct of XML will be like this...
 
 |Version|Changes|
 |---|---|
+|v1.08|Removed original map edition. Added *Strict File Path Edition*.|
 |v1.07|Optimized the buffer. Now the buffer will normalize the path before writing.|
 |v1.06|Added *Unordered Map Edition*.|
 |v1.05|Added functions for removing sections and keys, and functions for exporting INI files.|
