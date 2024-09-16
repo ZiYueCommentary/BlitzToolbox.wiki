@@ -7,3 +7,9 @@
 |CreateOpenCC%(configFileName$)|Create a OpenCC instance.|
 |OpenCConvert$(converter%, input$)|Convert a string with a specific OpenCC instance.|
 |FreeOpenCC(converter%)|Delete a OpenCC instance.|
+
+# Changelogs
+
+|Version|Changes|
+|---|---|
+|v1.01|Updated OpenCC library.|
