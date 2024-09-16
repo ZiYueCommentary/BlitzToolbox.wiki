@@ -3,18 +3,18 @@
 
 **Blib** is a library for compressing/uncompressing files, based on [Zip Utils](https://www.codeproject.com/Articles/7530/Zip-Utils-Clean-Elegant-Simple-Cplusplus-Win).
 
-# Classes
+# Glossary
 
 ## HZIP
 
-**HZIP** is a zip file instance, that represents a zip file.
+**HZIP** is a class, its instance represents a zip file.
 
 ## ZIPENTRY
 
-**ZIPENTRY** is an instance that stores information of the zip file.
+**ZIPENTRY** is a class, its instance stores information of the zip file.
 
 <!--
-A ZIPENTRY's construction is like this:
+The construction of ZIPENTRY is:
 
 |Variant|Type|Description|
 |---|---|---|
