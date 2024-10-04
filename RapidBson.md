@@ -1,4 +1,12 @@
-![](https://img.shields.io/badge/RapidBson%20is-In%20developing%20stage-orange?style=for-the-badge&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAABRUExURUdwTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+6AOlFVoFcANHR0fLXyubm5nRxcL6so3ogKejDYNuMlCYUE9M9TV5eXjY2NpsrN3eIC8wAAAAKdFJOUwBhfdU6shLvMvLfnZVbAAABOUlEQVRYw+3Y3XKDIBAFYKLhT40RTdXk/R+0sCECvWiGXTqddjiXXnyzB2UcYKzmh6KaVnaSN4LGCN756IY0TtuFcPxQSnZxOM1ZH9uwLSA1FGcZINvq1kmQHSthR/riDINr12Kd/SNAbiSJdcYxktwTnGPGMZIwE3lnmmLpkb9Gr3mmRFqz39qxPokEn6TKdy63MZGW7D3inb5PJHBagXESaXcPpcI5kWRoziGRHS8VcEAq4lipkNNffs056+pUpzp/2NGlnHN1/q3zzf8iy2G8kCMKOezkzhdXG6IDzUwKoRxoNicQygnNrjQnNHthSCc08xDSgWYxhHWg2d0cEtqBZrt5SrNZsc6zmbGZvYJ0fDOz348zuEQ5zG38SLHnFIVymE5vBE7oywVeRIkuKWgKSFxLulLzJp/tEkQNEvblvwAAAABJRU5ErkJggg==)
+> [!WARNING]
+> RapidBson is underdeveloping for now. The features which it should have are not fully implemented yet.
+
+> [!Important]
+> RapidBson is a Blitz3D TSS exclusive library.
+>
+> It contains [Userlib Exception Capturing](https://github.com/ZiYueCommentary/Blitz3D/blob/main/EXTENDING.md#throwing-exceptions-in-dlls) for handling errors.  This feature will help developers to catch and handle exceptions, but in non-Blitz3D-TSS-engine, throws "Unknown runtime exception", even exceptions that should not crash the program.
+>
+> If you want to use this library in other engines, you have to make sure that your codes are very stable and always run as expected.
 
 RapidBson is a library that introduced [RapidJSON](http://rapidjson.org/) to Blitz3D.
 
@@ -6,19 +14,37 @@ RapidBson allows comments, you can use `//` or `/* */` to leave comments.
 
 # Glossary
 
-## Object
+## Handle
 
-**Object** represents *any classes* (`void*`), which means the variant type may be [Document](#document) or [Value](#value).
+Handle is an abstract [reference](https://en.wikipedia.org/wiki/Reference_(computer_science)) to a [resource](https://en.wikipedia.org/wiki/System_resource) that is used when [application software](https://en.wikipedia.org/wiki/Application_software) references [blocks](https://en.wikipedia.org/wiki/Block_(data_storage)) of [memory](https://en.wikipedia.org/wiki/Memory_(computing)) or objects.
 
-The parameter `object%` allows developers to pass the document or value.
+See also: https://en.wikipedia.org/wiki/Handle_(computing)
 
-## Document
+## JsonVariable
 
-**Document** is a JSON document instance.
+**JsonVariable** is an object which contains handle's type ([VariableType](#variabletype)) and data. `JsonParseFromString`, `JsonParseFromFile`, `JsonGetValue`, and `JsonGetArrayValue` returns JsonVariable.
 
-## Value
+## VariableType
 
-**Value** is a JSON value. It can be a string, number, array, JSON object, or null.
+**VariableType** is an enum which contains in [JsonVariable](#jsonvariable) for indicating the type of handle. There are four types available in RapidBson.
+
+### Document
+
+**Document** is a JSON document.
+
+### Value
+
+**Value** is a JSON value. It can be a string, number, array, another JSON value, or null.
+
+### Array
+
+**Array** is a JSON array.
+
+### Null
+
+**Null** is a placeholder that the function returns when it meets an error. This makes sure that RapidBson won't crash the program.
+
+# Parsing the JSON
 
 # Functions List
 
