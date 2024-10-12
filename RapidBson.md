@@ -46,12 +46,41 @@ See also: https://en.wikipedia.org/wiki/Handle_(computing)
 
 # Parsing the JSON
 
+## Parse errors
+
+|Name|Code|Message|
+|:--:|:--:|---|
+|JsonParseErrorInvalidDocumentHandle|-1|Invalid JSON document handle.|
+|JsonParseErrorNone|0|No error.|
+|JsonParseErrorDocumentEmpty|1|The document is empty.|
+|JsonParseErrorDocumentRootNotSingular|2|The document root must not be followed by other values.|
+|JsonParseErrorValueInvalid|3|Invalid value.|
+|JsonParseErrorObjectMissName|4|Missing a name for object member.|
+|JsonParseErrorObjectMissColon|5|Missing a colon after a name of object member.|
+|JsonParseErrorObjectMissCommaOrCurlyBracket|6|Missing a comma or '}' after an object member.|
+|JsonParseErrorArrayMissCommaOrSquareBracket|7|Missing a comma or ']' after an array element.|
+|JsonParseErrorStringUnicodeEscapeInvalidHex|8|Incorrect hex digit after `\u` escape in string.|
+|JsonParseErrorStringUnicodeSurrogateInvalid|9|The surrogate pair in string is invalid.|
+|JsonParseErrorStringEscapeInvalid|10|Invalid escape character in string.|
+|JsonParseErrorStringMissQuotationMark|11|Missing a closing quotation mark in string.|
+|JsonParseErrorStringInvalidEncoding|12|Invalid encoding in string.|
+|JsonParseErrorNumberTooBig|13|Number too big to be stored in double.|
+|JsonParseErrorNumberMissFraction|14|Miss fraction part in number.|
+|JsonParseErrorNumberMissExponent|15|Miss exponent in number.|
+|JsonParseErrorTermination|16|Terminate parsing due to Handler error.|
+|JsonParseErrorUnspecificSyntaxError|17|Unspecific syntax error.|
+
 # Functions List
 
 |Function|Description|
 |---|---|
 |JsonParseFromString%(json$)|Get a [Document](#document) instance by parsing a string.|
 |JsonParseFromFile%(json$)|Get a [Document](#document) instance by parsing a file.|
+|JsonParseFromStream%(stream%)|Get a [Document](#document) instance by parsing a Blitz3D stream.|
+|JsonHasParseError%(document%)|Check whether the document is being parsed correctly.|
+|JsonGetParseErrorCode%(document%)|Get parse-error-code of the document.|
+|JsonGetParseErrorMessage$(code%)|Get the parse-error-message from the code.|
+|JsonHasMember%(object%, name$)|Check whether the value exists in the object.|
 |JsonGetValue%(object%, name$)|Get a [Value](#value) instance by an [Object](#object).|
 |JsonIsString%(value%)|Check the value is a string.|
 |JsonIsInt%(value%)|Check the value is an integer.|
