@@ -2,11 +2,11 @@
 > RapidBson is underdeveloping for now. The features which it should have are not fully implemented yet.
 
 > [!Important]
-> RapidBson is a Blitz3D TSS exclusive library.
+> **RapidBson is a Blitz3D TSS exclusive library.**
 >
 > It contains [Userlib Exception Capturing](https://github.com/ZiYueCommentary/Blitz3D/blob/main/EXTENDING.md#throwing-exceptions-in-dlls) for handling errors.  This feature will help developers to catch and handle exceptions, but in non-Blitz3D-TSS-engine, throws "Unknown runtime exception", even exceptions that should not crash the program.
 >
-> If you want to use this library in other engines, you have to make sure that your codes are very stable and always run as expected.
+> If you want to use this library in other engines, **see [Supressing warnings](#supressing-warnings)**.
 
 RapidBson is a library that introduced [RapidJSON](http://rapidjson.org/) to Blitz3D.
 
@@ -18,7 +18,7 @@ RapidBson allows comments, you can use `//` or `/* */` to leave comments.
 
 Handle is an abstract [reference](https://en.wikipedia.org/wiki/Reference_(computer_science)) to a [resource](https://en.wikipedia.org/wiki/System_resource) that is used when [application software](https://en.wikipedia.org/wiki/Application_software) references [blocks](https://en.wikipedia.org/wiki/Block_(data_storage)) of [memory](https://en.wikipedia.org/wiki/Memory_(computing)) or objects.
 
-See also: https://en.wikipedia.org/wiki/Handle_(computing)
+*See also: https://en.wikipedia.org/wiki/Handle_(computing)*
 
 ## JsonVariable
 
@@ -43,6 +43,8 @@ See also: https://en.wikipedia.org/wiki/Handle_(computing)
 ### Null
 
 **Null** is a placeholder that the function returns when it meets an error. This makes sure that RapidBson won't crash the program.
+
+# Supressing warnings
 
 # Parsing the JSON
 
