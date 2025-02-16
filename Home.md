@@ -9,6 +9,7 @@ This wiki is free to edit, welcome to contribute!
 You can download release libraries by this link: [DownGit download](https://downgit.github.io/#/home?url=https://github.com/ZiYueCommentary/BlitzToolbox/tree/master/Build)
 
 ### Download specific libraries
+* [Alamchu](https://downgit.github.io/#/home?url=https://github.com/ZiYueCommentary/BlitzToolbox/tree/master/Build/Alamchu)
 * [Blib](https://downgit.github.io/#/home?url=https://github.com/ZiYueCommentary/BlitzToolbox/tree/master/Build/Blib)
 * [BlitzEncode](https://downgit.github.io/#/home?url=https://github.com/ZiYueCommentary/BlitzToolbox/tree/master/Build/BlitzEncode)
 * [BlitzFormat](https://downgit.github.io/#/home?url=https://github.com/ZiYueCommentary/BlitzToolbox/tree/master/Build/BlitzFormat)
